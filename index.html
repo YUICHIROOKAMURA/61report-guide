@@ -1,0 +1,1200 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>障害者雇用率と「6月1日報告（61報告）」完全図解 | 就労移行スタッフ向け</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+:root{
+  --navy:#182434;--navymid:#1e3050;
+  --blue:#2563eb;--bluel:#3b82f6;--bluep:#eff6ff;
+  --teal:#0d9488;--teall:#f0fdfa;
+  --green:#059669;--greenl:#f0fdf4;--greenp:#d1fae5;
+  --amber:#d97706;--amberl:#fffbeb;--amberp:#fef3c7;
+  --red:#dc2626;--redl:#fef2f2;--redp:#fee2e2;
+  --purple:#7c3aed;--purpl:#faf5ff;--purpp:#ede9fe;
+  --s50:#f8fafc;--s100:#f1f5f9;--s200:#e2e8f0;--s300:#cbd5e1;
+  --s400:#94a3b8;--s500:#64748b;--s600:#475569;--s700:#334155;--s800:#1e293b;
+  --wh:#ffffff;--tx:#1a2535;--txm:#4b5e7a;
+  --rad:14px;--radl:20px;--rads:8px;
+  --sh:0 2px 12px rgba(24,36,52,.09);--shl:0 6px 28px rgba(24,36,52,.12);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Sans JP','Hiragino Sans','Yu Gothic',sans-serif;background:#eaeff6;color:var(--tx);line-height:1.75;-webkit-font-smoothing:antialiased}
+
+/* PROGRESS */
+#prog{position:fixed;top:0;left:0;height:3px;width:0%;background:linear-gradient(90deg,var(--blue),var(--teal));z-index:9999;transition:width .1s linear}
+
+/* NAV */
+nav{position:sticky;top:0;z-index:500;background:rgba(24,36,52,.97);backdrop-filter:blur(10px);border-bottom:1px solid rgba(255,255,255,.07);display:flex;padding:0 1rem;overflow-x:auto;scrollbar-width:none}
+nav::-webkit-scrollbar{display:none}
+nav a{color:#7fa8d4;text-decoration:none;white-space:nowrap;font-size:.76rem;font-weight:700;letter-spacing:.04em;padding:.8rem .75rem;border-bottom:2px solid transparent;transition:all .2s;display:block}
+nav a:hover{color:#fff}
+nav a.act{color:#60a5fa;border-bottom-color:#60a5fa}
+
+/* LAYOUT */
+.w{max-width:900px;margin:0 auto;padding:0 1.5rem}
+
+/* HERO */
+.hero{background:linear-gradient(150deg,#182434 0%,#0f3260 55%,#1a4a7a 100%);padding:5rem 1.5rem 4.5rem;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 20% 50%,rgba(37,99,235,.18) 0%,transparent 55%),radial-gradient(ellipse at 80% 30%,rgba(13,148,136,.14) 0%,transparent 55%);pointer-events:none}
+.hero-kicker{display:inline-flex;align-items:center;gap:.5rem;background:rgba(96,165,250,.15);border:1px solid rgba(96,165,250,.35);color:#93c5fd;padding:.35rem 1rem;border-radius:100px;font-size:.76rem;font-weight:700;letter-spacing:.06em;margin-bottom:1.5rem;position:relative}
+.hero h1{font-size:clamp(1.7rem,4.5vw,2.85rem);font-weight:900;color:#fff;line-height:1.28;letter-spacing:-.02em;margin-bottom:1rem;position:relative}
+.hero h1 .ac{color:#60a5fa}
+.hero-sub{font-size:clamp(.85rem,1.8vw,.97rem);color:#94a3b8;max-width:580px;margin:0 auto 2.5rem;position:relative}
+.h-stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(148px,1fr));gap:.875rem;max-width:740px;margin:0 auto;position:relative}
+.h-stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--rad);padding:1.1rem .75rem;transition:background .2s}
+.h-stat:hover{background:rgba(255,255,255,.1)}
+.hn{font-size:1.9rem;font-weight:900;color:#60a5fa;line-height:1}
+.hu{font-size:.85rem;color:#93c5fd}
+.hl{font-size:.73rem;color:#64748b;margin-top:.4rem;line-height:1.4}
+.divgrad{height:4px;background:linear-gradient(90deg,var(--blue),var(--teal),var(--blue))}
+
+/* SECTION */
+.sec{padding:4.5rem 0}
+.sa{background:#eaeff6}
+.sb{background:#f2f5fa}
+
+.slabel{display:inline-flex;align-items:center;gap:.4rem;font-size:.7rem;font-weight:900;letter-spacing:.1em;text-transform:uppercase;color:var(--bluel);margin-bottom:.5rem}
+h2{font-size:clamp(1.3rem,3vw,1.85rem);font-weight:900;color:var(--tx);letter-spacing:-.02em;line-height:1.3;margin-bottom:.5rem}
+.sintro{font-size:.93rem;color:var(--txm);max-width:680px;margin-bottom:2rem;line-height:1.8}
+
+/* FADE IN */
+.fi{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.fi.on{opacity:1;transform:none}
+.fi.d1{transition-delay:.07s}.fi.d2{transition-delay:.14s}.fi.d3{transition-delay:.21s}
+
+/* CARD */
+.card{background:var(--wh);border-radius:var(--rad);padding:1.5rem;box-shadow:var(--sh);margin-bottom:.875rem}
+.cb{border-left:3.5px solid var(--blue)}
+.cg{border-left:3.5px solid var(--green);background:var(--greenl)}
+.cr{border-left:3.5px solid var(--red);background:var(--redl)}
+.ca{border-left:3.5px solid var(--amber);background:var(--amberl)}
+.cp{border-left:3.5px solid var(--purple);background:var(--purpl)}
+
+/* BADGE */
+.bdg{display:inline-block;padding:.15rem .6rem;border-radius:100px;font-size:.72rem;font-weight:700}
+.bb{background:#dbeafe;color:#1d4ed8}
+.bg{background:#d1fae5;color:#065f46}
+.ba{background:#fef3c7;color:#92400e}
+.br{background:#fee2e2;color:#991b1b}
+.bp{background:#ede9fe;color:#5b21b6}
+.bt{background:#ccfbf1;color:#0f766e}
+
+/* GRID */
+.g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1rem}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.875rem}
+.g4{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.75rem}
+
+/* CALLOUT */
+.co{display:flex;gap:.875rem;padding:1rem 1.2rem;border-radius:var(--rads);margin:1.25rem 0;align-items:flex-start}
+.co-b{background:#eff6ff;border:1px solid #bfdbfe}
+.co-g{background:var(--greenl);border:1px solid var(--greenp)}
+.co-a{background:var(--amberl);border:1px solid var(--amberp)}
+.co-r{background:var(--redl);border:1px solid var(--redp)}
+.co-p{background:var(--purpl);border:1px solid var(--purpp)}
+.co-ic{flex-shrink:0;width:1.85rem;height:1.85rem;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:.83rem}
+.co-b .co-ic{background:#dbeafe;color:var(--blue)}
+.co-g .co-ic{background:var(--greenp);color:var(--green)}
+.co-a .co-ic{background:var(--amberp);color:var(--amber)}
+.co-r .co-ic{background:var(--redp);color:var(--red)}
+.co-p .co-ic{background:var(--purpp);color:var(--purple)}
+.co-tx strong{font-size:.86rem;color:var(--tx);display:block;margin-bottom:.2rem}
+.co-tx p{font-size:.82rem;color:var(--txm);line-height:1.65}
+
+/* FLOW */
+.flow{display:flex;flex-direction:column}
+.flow-item{display:flex;gap:1.1rem;align-items:flex-start;position:relative}
+.flow-item:not(:last-child)::after{content:'';position:absolute;left:1.1rem;top:2.4rem;width:2px;height:calc(100% - .4rem);background:linear-gradient(180deg,var(--bluel),#93c5fd)}
+.fdot{width:2.25rem;height:2.25rem;min-width:2.25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.72rem;color:#fff;background:var(--blue);z-index:1;margin-top:.1rem}
+.fbody{padding-bottom:1.6rem;flex:1}
+.fbody h3{font-size:.97rem;font-weight:700;margin-bottom:.2rem;color:var(--tx)}
+.fbody p{font-size:.855rem;color:var(--txm)}
+
+/* COUNT TABLE */
+.twrap{overflow-x:auto;border-radius:var(--rad);box-shadow:var(--shl)}
+.ctbl{width:100%;border-collapse:collapse;font-size:.855rem;background:#fff}
+.ctbl th{background:var(--navy);color:#fff;padding:.8rem .9rem;text-align:left;font-size:.75rem;font-weight:700;letter-spacing:.03em}
+.ctbl td{padding:.75rem .9rem;border-bottom:1px solid #eef2f7;vertical-align:middle}
+.ctbl tr:last-child td{border-bottom:none}
+.ctbl tr:hover td{background:#f8fafc}
+.rh td{background:#fffbeb}
+.rp td{background:var(--purpl)}
+.rph td{background:var(--purpp)}
+.cnum{font-size:1.45rem;font-weight:900;line-height:1}
+.cb2{color:var(--blue)}
+.ca2{color:var(--amber)}
+.cp2{color:var(--purple)}
+
+/* SIMULATOR */
+.simbox{background:#fff;border-radius:var(--radl);padding:2rem;box-shadow:var(--shl)}
+.simbox h3{font-size:1.08rem;font-weight:900;color:var(--tx);margin-bottom:1.4rem;display:flex;align-items:center;gap:.5rem}
+.sminps{display:flex;flex-wrap:wrap;gap:1.1rem;margin-bottom:1.4rem}
+.smf{display:flex;flex-direction:column;gap:.3rem}
+.smf label{font-size:.75rem;font-weight:700;color:var(--txm)}
+.smf input,.smf select{padding:.6rem .85rem;border:2px solid var(--s200);border-radius:var(--rads);font-size:.93rem;color:var(--tx);font-family:inherit;transition:border-color .2s;min-width:125px;background:#fff}
+.smf input:focus,.smf select:focus{outline:none;border-color:var(--bluel)}
+.smres{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.75rem}
+.smc{background:var(--s100);border-radius:var(--rads);padding:1rem;text-align:center}
+.smc.suc{background:var(--greenl)}.smc.war{background:var(--amberl)}.smc.dan{background:var(--redl)}
+.smc .sml{font-size:.71rem;font-weight:700;color:var(--txm);margin-bottom:.3rem}
+.smc .smv{font-size:1.65rem;font-weight:900;color:var(--tx);line-height:1}
+.smc.suc .smv{color:var(--green)}.smc.war .smv{color:var(--amber)}.smc.dan .smv{color:var(--red)}
+.smc .smu{font-size:.77rem;color:var(--s400)}
+.smnote{font-size:.78rem;color:var(--txm);margin-top:1.1rem;padding-top:1rem;border-top:1px solid var(--s200);line-height:1.65}
+
+/* OUTCOME */
+.ocg{display:grid;grid-template-columns:1fr 1fr;gap:1.25rem}
+@media(max-width:560px){.ocg{grid-template-columns:1fr}}
+.occ{border-radius:var(--radl);padding:1.6rem}
+.och{background:linear-gradient(135deg,#f0fdf4,#dcfce7);border:1px solid #86efac}
+.ocf{background:linear-gradient(135deg,#fef2f2,#fee2e2);border:1px solid #fca5a5}
+.ocic{width:2.6rem;height:2.6rem;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.2rem;margin-bottom:.75rem}
+.och .ocic{background:var(--greenp);color:var(--green)}
+.ocf .ocic{background:var(--redp);color:var(--red)}
+.occ h3{font-size:1rem;font-weight:900;margin-bottom:.875rem}
+.och h3{color:#065f46}.ocf h3{color:#7f1d1d}
+.oci{display:flex;gap:.55rem;align-items:flex-start;margin-bottom:.65rem}
+.oci i{margin-top:.2rem;flex-shrink:0;font-size:.875rem}
+.och .oci i{color:var(--green)}.ocf .oci i{color:var(--red)}
+.oci strong{display:block;font-size:.85rem;color:var(--tx)}
+.oci span{font-size:.78rem;color:var(--txm);line-height:1.5;display:block}
+
+/* MONEY COMPARE */
+.monc{display:grid;grid-template-columns:1fr 1fr;gap:1rem;background:#fff;border-radius:var(--rad);padding:1.4rem;box-shadow:var(--sh);margin-top:1.25rem}
+@media(max-width:460px){.monc{grid-template-columns:1fr}}
+.mb{border-radius:var(--rads);padding:1rem;text-align:center}
+.mbp{background:var(--redl)}.mbg{background:var(--greenl)}
+.mbl{font-size:.71rem;font-weight:900;margin-bottom:.4rem}
+.mbp .mbl{color:#991b1b}.mbg .mbl{color:#065f46}
+.mbv{font-size:1.75rem;font-weight:900;line-height:1}
+.mbp .mbv{color:var(--red)}.mbg .mbv{color:var(--green)}
+.mbs{font-size:.76rem;color:var(--txm);margin-top:.3rem}
+
+/* KEY DATE */
+.kd{background:linear-gradient(135deg,var(--navy),#1e3a6e);border-radius:var(--radl);padding:2rem;text-align:center;margin:1.4rem 0;border:1px solid rgba(96,165,250,.2);position:relative;overflow:hidden}
+.kd::before{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 50%,rgba(96,165,250,.08) 0%,transparent 70%)}
+.kdm{font-size:4rem;font-weight:900;color:#fbbf24;line-height:1;letter-spacing:-.03em;position:relative}
+.kds{font-size:.88rem;color:#93c5fd;margin-top:.5rem;position:relative}
+
+/* TIMELINE */
+.tl{position:relative}
+.tl::before{content:'';position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,var(--bluel),var(--teal));transform:translateX(-50%)}
+.tlr{display:flex;align-items:flex-start;margin-bottom:1.75rem;position:relative}
+.tlr:nth-child(odd){flex-direction:row-reverse}
+.tlr:nth-child(odd) .tlc{text-align:right;padding-right:2.2rem;padding-left:0}
+.tlr:nth-child(even) .tlc{padding-left:2.2rem}
+.tldot{position:absolute;left:50%;transform:translateX(-50%);width:.875rem;height:.875rem;border-radius:50%;background:var(--bluel);border:2.5px solid #fff;box-shadow:0 0 0 2px var(--bluel);z-index:1;top:.55rem}
+.tldot.imp{width:1.2rem;height:1.2rem;background:var(--red);border-color:#fff;box-shadow:0 0 0 2.5px var(--red),0 0 12px rgba(220,38,38,.3)}
+.tlc{width:47%;background:#fff;border-radius:var(--rad);padding:.9rem 1.1rem;box-shadow:var(--sh)}
+.tlm{font-size:.71rem;font-weight:900;letter-spacing:.05em;color:var(--bluel);text-transform:uppercase;margin-bottom:.2rem}
+.tlt{font-weight:700;font-size:.875rem;color:var(--tx);margin-bottom:.2rem}
+.tld{font-size:.78rem;color:var(--txm);line-height:1.55}
+.tlr.crit .tlc{border:1.5px solid var(--red)}
+.tlr.crit .tlm{color:var(--red)}
+@media(max-width:580px){
+  .tl::before{left:.875rem}
+  .tlr,.tlr:nth-child(odd){flex-direction:row;padding-left:2.6rem}
+  .tldot{left:.875rem}
+  .tlc,.tlr:nth-child(odd) .tlc{width:100%;text-align:left;padding-left:0;padding-right:0}
+}
+
+/* STAFF CARDS */
+.stc{background:linear-gradient(135deg,#1e3050,#1e4070);border-radius:var(--radl);padding:1.7rem;margin-bottom:1rem;position:relative;overflow:hidden;border:1px solid rgba(96,165,250,.14)}
+.stc::after{content:'';position:absolute;top:-40%;right:-8%;width:170px;height:170px;border-radius:50%;background:rgba(59,130,246,.06);pointer-events:none}
+.stc h3{color:#93c5fd;font-size:.97rem;font-weight:900;margin-bottom:.55rem}
+.stc p{color:#cbd5e1;font-size:.865rem;line-height:1.7}
+.sttip{background:rgba(255,255,255,.08);border-left:3px solid #60a5fa;border-radius:0 var(--rads) var(--rads) 0;padding:.65rem .85rem;margin-top:.7rem;font-size:.8rem;color:#e2e8f0;line-height:1.6}
+.sttip strong{color:#fbbf24;font-size:.77rem;display:block;margin-bottom:.15rem}
+
+/* SYSTEM MAP */
+.sygrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(185px,1fr));gap:.875rem}
+.syn{background:#fff;border-radius:var(--rad);padding:1.05rem;border:1.5px solid var(--s200);transition:all .2s;cursor:default}
+.syn:hover{border-color:var(--bluel);box-shadow:0 4px 16px rgba(37,99,235,.11);transform:translateY(-2px)}
+.syh{display:flex;align-items:center;gap:.55rem;margin-bottom:.45rem}
+.syic{width:2rem;height:2rem;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:.82rem}
+.syt{font-weight:700;font-size:.83rem;color:var(--tx)}
+.syd{font-size:.77rem;color:var(--txm);line-height:1.55}
+
+/* RATE BARS */
+.rbwrap{background:#fff;border-radius:var(--rad);padding:1.4rem;box-shadow:var(--sh)}
+.rtrack{background:var(--s100);border-radius:100px;height:1.85rem;overflow:hidden;margin:.6rem 0}
+.rfill{height:100%;border-radius:100px;display:flex;align-items:center;padding-left:.9rem;font-size:.78rem;font-weight:900;color:#fff;transition:width 1.2s cubic-bezier(.34,1.56,.64,1)}
+.rf-b{background:linear-gradient(90deg,var(--blue),#1d4ed8)}
+.rf-p{background:linear-gradient(90deg,var(--purple),#5b21b6)}
+.rf-t{background:linear-gradient(90deg,var(--teal),#0f766e)}
+.rlabel{font-size:.78rem;font-weight:700;color:var(--txm);display:flex;justify-content:space-between;margin-bottom:.1rem}
+
+/* DOTS */
+.dotswrap{background:#fff;border-radius:var(--rad);padding:1.2rem 1.4rem;box-shadow:var(--sh)}
+.dotsg{display:flex;flex-wrap:wrap;gap:4px;justify-content:flex-start}
+.dp{width:14px;height:14px;border-radius:50%;background:#e2e8f0}
+.dp.on{background:var(--bluel)}
+.dleg{display:flex;gap:1.1rem;margin-top:.65rem}
+.dli{display:flex;align-items:center;gap:.35rem;font-size:.77rem;color:var(--txm)}
+.dld{width:11px;height:11px;border-radius:50%}
+
+/* ACCORDION */
+.acc{border:1.5px solid var(--s200);border-radius:var(--rads);background:#fff;overflow:hidden;margin-bottom:.55rem}
+.acch{padding:.85rem 1.05rem;cursor:pointer;display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:.855rem;color:var(--tx);transition:background .15s;user-select:none}
+.acch:hover{background:var(--s50)}
+.acch i.ch{transition:transform .25s;color:var(--s400)}
+.acc.open .acch i.ch{transform:rotate(180deg)}
+.accb{max-height:0;overflow:hidden;transition:max-height .32s ease}
+.acc.open .accb{max-height:600px}
+.accbi{padding:.9rem 1.05rem;border-top:1px solid var(--s200);font-size:.835rem;color:var(--txm);line-height:1.75}
+.accbi p+p{margin-top:.55rem}
+.accbi strong{color:var(--tx)}
+
+/* SOURCES */
+.srci{display:flex;gap:.9rem;align-items:flex-start;padding:.95rem 1.05rem;background:rgba(255,255,255,.05);border-radius:var(--rads);margin-bottom:.55rem;border:1px solid rgba(255,255,255,.09);transition:background .2s}
+.srci:hover{background:rgba(255,255,255,.1)}
+.srcic{width:2.4rem;height:2.4rem;min-width:2.4rem;border-radius:var(--rads);background:rgba(96,165,250,.2);display:flex;align-items:center;justify-content:center;color:#93c5fd;font-size:.88rem}
+.srci a{color:#60a5fa;text-decoration:none;font-weight:700;font-size:.88rem;display:block;margin-bottom:.2rem}
+.srci a:hover{text-decoration:underline}
+.srci p{font-size:.76rem;color:#64748b;line-height:1.5}
+
+footer{background:#0f172a;text-align:center;padding:1.75rem;font-size:.78rem;color:#475569}
+
+/* IMPACT TABLE */
+.itbl{width:100%;border-collapse:collapse;font-size:.84rem;background:#fff;border-radius:var(--rad);overflow:hidden;box-shadow:var(--sh)}
+.itbl th{background:#1e3050;color:#fff;padding:.7rem .9rem;text-align:left;font-size:.73rem;font-weight:700;letter-spacing:.03em}
+.itbl td{padding:.7rem .9rem;border-bottom:1px solid #eef2f7;vertical-align:top}
+.itbl tr:last-child td{border-bottom:none}
+.itbl tr:hover td{background:#f8fafc}
+
+@media(max-width:640px){
+  .hero{padding:3rem 1.25rem 2.75rem}
+  .sec{padding:3rem 0}
+  .g2,.g3,.g4{grid-template-columns:1fr}
+  .sminps{flex-direction:column;gap:.75rem}
+  .smres{grid-template-columns:repeat(2,1fr)}
+  .monc{grid-template-columns:1fr}
+  .ctbl{font-size:.78rem}
+  .ctbl th,.ctbl td{padding:.65rem .7rem}
+}
+</style>
+</head>
+<body>
+
+<div id="prog"></div>
+
+<nav id="mnav">
+  <a href="javascript:void(0)" onclick="navScroll('sec-bg')" class="nav-link">背景</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-rate')" class="nav-link">法定雇用率</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-rep')" class="nav-link">61報告</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-cnt')" class="nav-link">カウント方法</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-sim')" class="nav-link">計算機</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-oc')" class="nav-link">達成・未達成</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-tl')" class="nav-link">年間サイクル</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-st')" class="nav-link">スタッフへ</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-sys')" class="nav-link">周辺制度</a>
+  <a href="javascript:void(0)" onclick="navScroll('sec-src')" class="nav-link">情報源</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="w">
+    <div class="hero-kicker"><i class="fas fa-file-alt"></i> 就労移行支援スタッフ向け 完全図解</div>
+    <h1>毎年<span class="ac">6月1日</span>、日本中の企業が<br>一斉に行う「障害者雇用報告」とは？</h1>
+    <p class="hero-sub">法定雇用率制度と「61報告」の仕組みを、支援現場でそのまま使える知識として図解します。カウント方法・達成/未達成の結果・年間サイクルまで。</p>
+    <div class="h-stats" style="grid-template-columns:repeat(auto-fit,minmax(180px,1fr));max-width:620px;">
+      <div class="h-stat">
+        <div class="hn" style="color:#fbbf24;">2.7<span class="hu">%</span></div>
+        <div class="hl" style="color:#fcd34d;">2026年7月1日施行<br>民間企業の法定雇用率</div>
+      </div>
+      <div class="h-stat">
+        <div class="hn" style="color:#34d399;">6/1</div>
+        <div class="hl">毎年この日が基準日<br>（在籍状況を集計）</div>
+      </div>
+      <div class="h-stat">
+        <div class="hn">38<span class="hu">人</span></div>
+        <div class="hl">7月以降の報告義務が生じる<br>従業員数の目安</div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divgrad"></div>
+
+<!-- ===== BACKGROUND ===== -->
+<section class="sec sa" id="sec-bg">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-history"></i> 背景と目的</div>
+  <h2 class="fi d1">なぜこの制度が必要なのか</h2>
+  <p class="sintro fi d2">障害者の雇用機会は、市場の自然な動きに任せるだけでは均等に生まれません。法定雇用率制度は、企業に法的義務として一定割合の障害者雇用を求めることで、この不均等を是正しようとする仕組みです。</p>
+
+  <div class="flow fi d2">
+    <div class="flow-item">
+      <div class="fdot">1960</div>
+      <div class="fbody">
+        <h3>身体障害者雇用促進法の制定</h3>
+        <p>最初の法律が誕生。当初は「努力義務」にとどまり強制力が弱く、対象は身体障害者のみ。雇用機会の不均等が実質的に放置されていた。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="fdot">1987</div>
+      <div class="fbody">
+        <h3>「障害者雇用促進法」に改称・大幅強化</h3>
+        <p>知的障害者が対象に追加。雇用義務の実効性を高める仕組みが整備され、納付金制度も本格化。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="fdot">1998</div>
+      <div class="fbody">
+        <h3>知的障害者が算定対象に正式追加</h3>
+        <p>知的障害者が法定雇用率の算定対象として正式に組み込まれ、雇用義務の範囲が大きく拡大。</p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="fdot">2018</div>
+      <div class="fbody">
+        <h3>精神障害者が算定対象に（就労移行にとって転換点）</h3>
+        <p>精神障害者保健福祉手帳の取得者が算定対象になり、発達障害のある方も実質的に制度に包含された。<strong>就労移行支援の役割が一気に重要性を増した節目。</strong></p>
+      </div>
+    </div>
+    <div class="flow-item">
+      <div class="fdot" style="background:var(--teal);">今</div>
+      <div class="fbody">
+        <h3>2026年：2.7%への引き上げが目前</h3>
+        <p>2024年4月に2.3%→2.5%に引き上げられ、<strong>2026年7月1日からは民間企業の法定雇用率が2.7%に引き上げ</strong>（国・地方公共団体は2.9%）。就労移行事業所の役割は引き続き重要で、企業からの採用ニーズはさらに高まっています。</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="co co-a fi">
+    <div class="co-ic"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="co-tx">
+      <strong>制度の限界も把握しておく</strong>
+      <p>雇用率の「数」を達成することが目的化し、障害者の職場適応・定着・やりがいへの配慮が不十分なケースがあります。就労移行スタッフは、数字の裏にある「職場の質」にも目を向け続けることが不可欠です。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== LEGAL RATE ===== -->
+<section class="sec sb" id="sec-rate">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-percent"></i> 法定雇用率</div>
+  <h2 class="fi d1">「法定雇用率」とは何か</h2>
+  <p class="sintro fi d2">企業が従業員として雇わなければならない障害者の割合の最低ラインです。達成しなければ財政的なペナルティが生じ、達成・超過すれば助成金などを受けられます。</p>
+
+  <div class="rbwrap fi d2">
+    <p style="font-size:.87rem;font-weight:700;color:var(--tx);margin-bottom:.25rem;">雇用形態別の法定雇用率</p>
+    <p style="font-size:.77rem;color:var(--txm);margin-bottom:1rem;">現在（〜2026年6月）→ 2026年7月1日以降</p>
+    <div class="rlabel"><span>民間企業</span><span style="font-weight:900;"><span style="color:var(--s400);text-decoration:line-through;">2.5%</span> → <span style="color:var(--blue);">2.7%（7月〜）</span></span></div>
+    <div class="rtrack"><div class="rfill rf-b" id="b1" style="width:0%;">2.7%</div></div>
+    <div class="rlabel"><span>国・地方公共団体</span><span style="font-weight:900;"><span style="color:var(--s400);text-decoration:line-through;">2.8%</span> → <span style="color:var(--purple);">2.9%（7月〜）</span></span></div>
+    <div class="rtrack"><div class="rfill rf-p" id="b2" style="width:0%;">2.9%</div></div>
+    <div class="rlabel"><span>都道府県の教育委員会</span><span style="font-weight:900;"><span style="color:var(--s400);text-decoration:line-through;">2.7%</span> → <span style="color:var(--teal);">2.8%（7月〜）</span></span></div>
+    <div class="rtrack"><div class="rfill rf-t" id="b3" style="width:0%;">2.8%</div></div>
+    <p style="font-size:.73rem;color:var(--s400);margin-top:.7rem;">※ 2026年7月1日施行。今年の6月1日報告は現行の2.5%が基準となりますが、7月以降は2.7%が適用されます。</p>
+  </div>
+
+  <div class="g2 fi d3" style="margin-top:1rem;">
+    <div class="card cb">
+      <div class="bdg ba" style="margin-bottom:.7rem;">2026年7月〜 対象企業の基準</div>
+      <div style="font-size:1.55rem;font-weight:900;color:var(--amber);line-height:1.15;">従業員<br>38人以上</div>
+      <p style="font-size:.8rem;color:var(--txm);margin-top:.65rem;">
+        法定雇用率2.7%の逆数 = 1 ÷ 0.027 ≈ <strong>37.04人</strong><br>
+        → 端数処理により常用労働者<strong>38人以上</strong>の事業主が対象
+      </p>
+      <div style="background:var(--bluep);border-radius:6px;padding:.55rem .7rem;margin-top:.7rem;font-size:.78rem;color:#1d4ed8;">
+        <i class="fas fa-info-circle" style="margin-right:3px;"></i> 現行（〜6月末）は2.5%のため <strong>40人以上</strong> が対象
+      </div>
+    </div>
+    <div class="card cb">
+      <div class="bdg bb" style="margin-bottom:.7rem;">「常用労働者」の定義</div>
+      <p style="font-size:.855rem;color:var(--txm);">
+        雇用期間の定めがない、または1年超の雇用が見込まれる労働者で、<strong style="color:var(--tx);">週20時間以上</strong>勤務している方が対象です。
+      </p>
+      <div style="display:flex;flex-direction:column;gap:.5rem;margin-top:.75rem;">
+        <div style="background:var(--greenl);border-radius:6px;padding:.55rem .75rem;font-size:.79rem;color:#065f46;">
+          <strong>パート・アルバイト ✓ 含まれる（条件付き）</strong><br>
+          週20時間以上かつ1年以上の雇用見込みがあれば分母に算入。週20時間未満は除外。
+        </div>
+        <div style="background:var(--bluep);border-radius:6px;padding:.55rem .75rem;font-size:.79rem;color:#1d4ed8;">
+          <strong>派遣社員 → 派遣元（派遣会社）でカウント</strong><br>
+          派遣先企業の分母には含まれない。雇用契約を結んでいる派遣会社側で算定。登録だけで未就業の方は除外。
+        </div>
+        <div style="background:var(--amberl);border-radius:6px;padding:.55rem .75rem;font-size:.79rem;color:#92400e;">
+          <strong>派遣会社は障害者採用ニーズが大きい</strong><br>
+          稼働中の派遣スタッフ全員が分母に積み上がるため、大手派遣会社ほど必要な障害者数も多くなる。企業開拓先として意識する価値がある。
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="dotswrap fi" style="margin-top:1rem;">
+    <p style="font-size:.85rem;font-weight:700;margin-bottom:.5rem;color:var(--tx);">従業員100人の会社のイメージ（2026年7月〜 2.7%基準）</p>
+    <p style="font-size:.78rem;color:var(--txm);margin-bottom:.65rem;">法定雇用率2.7%の場合、100人中2.7人 → 端数切り上げで最低3人が必要（2.5%時代も同じ3人）</p>
+    <div class="dotsg" id="dotsgrid"></div>
+    <div class="dleg">
+      <div class="dli"><div class="dld" style="background:var(--bluel);"></div>法定で必要な障害者（3人）</div>
+      <div class="dli"><div class="dld" style="background:#e2e8f0;"></div>その他の従業員（97人）</div>
+    </div>
+  </div>
+
+  <div class="co co-a fi" style="margin-top:1rem;">
+    <div class="co-ic"><i class="fas fa-exclamation-triangle"></i></div>
+    <div class="co-tx">
+      <strong>2026年7月1日：2.7%施行まであと約3ヶ月</strong>
+      <p>今年の6月1日報告は現行の2.5%が基準ですが、<strong>7月1日以降は2.7%が適用</strong>されます。対象企業も40人以上→38人以上に拡大。今年後半から企業が新基準に合わせた採用を急ぐ動きが予想されます。就労移行スタッフとして、この切り替わり時期を意識した支援スケジュールが重要です。</p>
+    </div>
+  </div>
+
+  <div class="co co-b fi" style="margin-top:0;">
+    <div class="co-ic"><i class="fas fa-info-circle"></i></div>
+    <div class="co-tx">
+      <strong>除外率制度について</strong>
+      <p>林業・鉄道業など一部の業種では「除外率」が設定されており、対象従業員数から一定割合を差し引いて計算できます。障害者が業務上の理由で就労困難な職場への配慮措置ですが、段階的に縮小中です。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== 61 REPORT ===== -->
+<section class="sec sa" id="sec-rep">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-calendar-alt"></i> 6月1日報告</div>
+  <h2 class="fi d1">「61報告」の全体像</h2>
+  <p class="sintro fi d2">毎年6月1日時点での障害者雇用状況を、ハローワーク（公共職業安定所）を通じて厚生労働大臣に報告する制度。正式名称「障害者雇用状況報告」。現場では「61報告」「6.1報告」と呼ばれます。</p>
+
+  <div class="kd fi">
+    <div class="kdm">6月1日</div>
+    <div class="kds">毎年この日の時点での在籍状況が「公式の記録」になる</div>
+  </div>
+
+  <div class="g2 fi d1">
+    <div class="card cb">
+      <h3 style="margin-bottom:.45rem;font-size:.93rem;"><i class="fas fa-building" style="color:var(--blue);margin-right:.4rem;"></i>誰が報告するか</h3>
+      <p style="font-size:.855rem;color:var(--txm);">今年（2026年）の6月1日報告は現行の<strong style="color:var(--tx);">2.5%（40人以上）</strong>が基準。2026年7月以降は<strong style="color:var(--amber);">2.7%（38人以上）</strong>に切り替わります。複数事業所を持つ場合は合算申告。</p>
+    </div>
+    <div class="card cb">
+      <h3 style="margin-bottom:.45rem;font-size:.93rem;"><i class="fas fa-file-signature" style="color:var(--blue);margin-right:.4rem;"></i>何を報告するか</h3>
+      <ul style="font-size:.835rem;color:var(--txm);padding-left:1.1rem;">
+        <li>常用労働者の総数</li>
+        <li>障害者の雇用数（種別別：身体・知的・精神）</li>
+        <li>重度・非重度の別</li>
+        <li>週の所定労働時間別の内訳</li>
+      </ul>
+    </div>
+    <div class="card cb">
+      <h3 style="margin-bottom:.45rem;font-size:.93rem;"><i class="fas fa-clock" style="color:var(--blue);margin-right:.4rem;"></i>いつまでに</h3>
+      <p style="font-size:.855rem;color:var(--txm);">6月1日から<strong style="color:var(--tx);">おおむね2週間以内</strong>（6月16日前後が目安）</p>
+      <div style="background:var(--greenl);border-radius:6px;padding:.5rem .7rem;margin-top:.6rem;font-size:.77rem;color:var(--green);">
+        <i class="fas fa-check" style="margin-right:3px;"></i> 電子申請または書面で提出可能
+      </div>
+    </div>
+    <div class="card cb">
+      <h3 style="margin-bottom:.45rem;font-size:.93rem;"><i class="fas fa-map-marker-alt" style="color:var(--blue);margin-right:.4rem;"></i>どこに提出するか</h3>
+      <p style="font-size:.855rem;color:var(--txm);">事業所の所在地を管轄する<strong style="color:var(--tx);">ハローワーク</strong>を通じて厚生労働大臣へ報告</p>
+    </div>
+  </div>
+
+  <!-- Report flow diagram -->
+  <div class="fi d2" style="margin-top:1.5rem;">
+    <p style="font-size:.875rem;font-weight:700;color:var(--tx);margin-bottom:.75rem;">報告後の流れ</p>
+    <div style="background:#fff;border-radius:var(--rad);padding:1.4rem;box-shadow:var(--sh);">
+      <div style="display:flex;flex-wrap:wrap;align-items:center;gap:.4rem;justify-content:center;">
+        <div style="text-align:center;padding:.7rem .9rem;background:var(--bluep);border-radius:var(--rads);min-width:105px;">
+          <div style="font-size:.68rem;font-weight:900;color:var(--blue);margin-bottom:.15rem;">6月</div>
+          <i class="fas fa-building" style="color:var(--blue);display:block;margin-bottom:.15rem;"></i>
+          <div style="font-size:.78rem;font-weight:700;color:var(--tx);">企業が提出</div>
+        </div>
+        <i class="fas fa-arrow-right" style="color:var(--s300);font-size:1rem;"></i>
+        <div style="text-align:center;padding:.7rem .9rem;background:var(--greenl);border-radius:var(--rads);min-width:105px;">
+          <div style="font-size:.68rem;font-weight:900;color:var(--green);margin-bottom:.15rem;">夏〜秋</div>
+          <i class="fas fa-landmark" style="color:var(--green);display:block;margin-bottom:.15rem;"></i>
+          <div style="font-size:.78rem;font-weight:700;color:var(--tx);">HW集計・指導</div>
+        </div>
+        <i class="fas fa-arrow-right" style="color:var(--s300);font-size:1rem;"></i>
+        <div style="text-align:center;padding:.7rem .9rem;background:var(--amberl);border-radius:var(--rads);min-width:105px;">
+          <div style="font-size:.68rem;font-weight:900;color:var(--amber);margin-bottom:.15rem;">10月頃</div>
+          <i class="fas fa-user-tie" style="color:var(--amber);display:block;margin-bottom:.15rem;"></i>
+          <div style="font-size:.78rem;font-weight:700;color:var(--tx);">未達成企業に指導</div>
+        </div>
+        <i class="fas fa-arrow-right" style="color:var(--s300);font-size:1rem;"></i>
+        <div style="text-align:center;padding:.7rem .9rem;background:var(--purpl);border-radius:var(--rads);min-width:105px;">
+          <div style="font-size:.68rem;font-weight:900;color:var(--purple);margin-bottom:.15rem;">12月頃</div>
+          <i class="fas fa-chart-bar" style="color:var(--purple);display:block;margin-bottom:.15rem;"></i>
+          <div style="font-size:.78rem;font-weight:700;color:var(--tx);">厚労省が公表</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== COUNT METHOD ===== -->
+<section class="sec sb" id="sec-cnt">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-calculator"></i> 算定方法</div>
+  <h2 class="fi d1">障害者のカウント方法（最重要）</h2>
+  <p class="sintro fi d2">「1人雇えば1カウント」ではありません。<strong style="color:var(--tx);">障害の種別・重度かどうか・週の労働時間</strong>によってカウント数が変わります。利用者の雇用形態を設計する際に直結する知識です。</p>
+
+  <div class="twrap fi">
+    <table class="ctbl">
+      <thead>
+        <tr>
+          <th style="width:27%;">障害の種別</th>
+          <th style="width:24%;">週の所定労働時間</th>
+          <th style="width:14%;text-align:center;">カウント</th>
+          <th style="width:35%;">ポイント</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td rowspan="2">
+            <span class="bdg bb">身体障害者</span><br>
+            <span class="bdg bb" style="margin-top:3px;">知的障害者</span><br>
+            <span style="font-size:.72rem;color:var(--txm);">（非重度）</span>
+          </td>
+          <td style="font-size:.835rem;">週30時間以上</td>
+          <td style="text-align:center;"><div class="cnum cb2">1</div></td>
+          <td style="font-size:.78rem;color:var(--txm);">基本となるカウント単位</td>
+        </tr>
+        <tr>
+          <td style="font-size:.835rem;">週20〜30時間未満</td>
+          <td style="text-align:center;"><div class="cnum cb2" style="font-size:1.15rem;">0.5</div></td>
+          <td style="font-size:.78rem;color:var(--txm);">短時間労働者として算定</td>
+        </tr>
+        <tr class="rh">
+          <td rowspan="2">
+            <span class="bdg ba">重度身体障害者</span><br>
+            <span class="bdg ba" style="margin-top:3px;">重度知的障害者</span>
+          </td>
+          <td style="font-size:.835rem;">週30時間以上</td>
+          <td style="text-align:center;"><div class="cnum ca2">2</div></td>
+          <td style="font-size:.78rem;color:var(--txm);"><strong style="color:var(--amber);">ダブルカウント</strong>：1人で2人分として算定される</td>
+        </tr>
+        <tr class="rh">
+          <td style="font-size:.835rem;">週20〜30時間未満</td>
+          <td style="text-align:center;"><div class="cnum ca2">1</div></td>
+          <td style="font-size:.78rem;color:var(--txm);">短時間でも非重度フルタイムと同等</td>
+        </tr>
+        <tr class="rp">
+          <td rowspan="3">
+            <span class="bdg bp">精神障害者</span><br>
+            <span style="font-size:.72rem;color:var(--txm);">発達障害も含む</span>
+          </td>
+          <td style="font-size:.835rem;">週30時間以上</td>
+          <td style="text-align:center;">
+            <div class="cnum cp2">1</div>
+          </td>
+          <td style="font-size:.78rem;color:var(--txm);">1カウントのみ。重度区分なし。<strong style="color:var(--red);">2カウント特例は存在しない</strong></td>
+        </tr>
+        <tr class="rph">
+          <td style="font-size:.835rem;font-weight:700;color:var(--purple);">週20〜30時間未満<br><span style="font-weight:400;font-size:.72rem;">（短時間）</span></td>
+          <td style="text-align:center;">
+            <div class="cnum cp2">1</div>
+            <div style="font-size:.66rem;font-weight:900;color:var(--purple);">恒久化</div>
+          </td>
+          <td style="font-size:.78rem;color:var(--txm);"><strong style="color:var(--purple);">2025年4月から恒久化。</strong>雇入れ日・手帳取得日に関係なく条件なしで1カウント（通常は0.5）</td>
+        </tr>
+        <tr class="rp">
+          <td style="font-size:.835rem;font-weight:700;color:var(--purple);">週10〜20時間未満<br><span style="font-size:.71rem;font-weight:400;">（超短時間）</span></td>
+          <td style="text-align:center;">
+            <div class="cnum cp2" style="font-size:1.05rem;">0.5</div>
+          </td>
+          <td style="font-size:.78rem;color:var(--txm);">
+            <strong style="color:var(--purple);">2024年4月から新設。</strong>精神・重度身体・重度知的障害者のみ対象。段階的就労を制度として後押しする特例。
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Accordions -->
+  <div style="margin-top:1.6rem;" class="fi d2">
+    <p style="font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:.75rem;">よくある疑問・詳細説明</p>
+
+    <div class="acc" id="a1">
+      <div class="acch" onclick="togAcc('a1')">「重度」とは何を指すのか？<i class="fas fa-chevron-down ch"></i></div>
+      <div class="accb"><div class="accbi">
+        <p><strong>身体障害者</strong>：障害者手帳1級・2級の方が「重度」に該当します。</p>
+        <p><strong>知的障害者</strong>：療育手帳でA（最重度・重度）に区分される方が「重度」に該当します。なお療育手帳の区分基準は都道府県により若干異なります。</p>
+        <p><strong>精神障害者</strong>：精神障害者保健福祉手帳に法的な「重度」区分はなく、通常カウントになります（特例カウントは別途あり）。</p>
+      </div></div>
+    </div>
+
+    <div class="acc" id="a2">
+      <div class="acch" onclick="togAcc('a2')">精神障害者の「特例2カウント」とは？就労移行との関係は？<i class="fas fa-chevron-down ch"></i></div>
+      <div class="accb"><div class="accbi">
+        <p><strong>目的</strong>：精神障害者の短時間雇用を促進するための措置。週20〜30時間の精神障害者は本来0.5カウントのところを1カウントとして算定できます。</p>
+        <p><strong>現在の状況（2025年4月〜恒久化）</strong>：以前は「新規雇入れから3年以内」または「手帳取得から3年以内」という時限条件がありましたが、2025年4月以降は条件が撤廃され、雇入れ日・手帳取得日に関係なく常時1カウントとして算定できる恒久的な制度になりました。</p>
+        <p><strong>週30時間以上の精神障害者に2カウント特例はありません。</strong>2カウントになるのは重度身体障害者・重度知的障害者のみです。</p>
+      </div></div>
+    </div>
+
+    <div class="acc" id="a3">
+      <div class="acch" onclick="togAcc('a3')">発達障害者はどの区分に含まれるのか？<i class="fas fa-chevron-down ch"></i></div>
+      <div class="accb"><div class="accbi">
+        <p>発達障害者には独立した「発達障害者」カテゴリはなく、保有する障害者手帳の種類によって算定区分が決まります。</p>
+        <p>・<strong>精神障害者保健福祉手帳</strong>を取得 → 「精神障害者」として算定（精神障害者の特例も適用可）</p>
+        <p>・<strong>療育手帳</strong>を取得（知的障害を伴う発達障害） → 「知的障害者」として算定</p>
+        <p><strong>スタッフへのポイント</strong>：利用者がどの手帳を持っているか（または取得できるか）によって適用カウント・特例が変わります。手帳の種別と取得時期の把握が支援計画においても重要です。</p>
+      </div></div>
+    </div>
+
+    <div class="acc" id="a4">
+      <div class="acch" onclick="togAcc('a4')">週10〜20時間の「超短時間雇用」特例の意義<i class="fas fa-chevron-down ch"></i></div>
+      <div class="accb"><div class="accbi">
+        <p>2024年4月から、精神・重度身体・重度知的障害者（精神障害者保健福祉手帳または手帳所持）が週10時間以上20時間未満で働く場合も、<strong>0.5カウント</strong>として算定できるようになりました。</p>
+        <p>フルタイムが精神的・体力的に難しい方が段階的に就労できるよう、制度として明示的に後押しされた形です。</p>
+        <p><strong>就労移行スタッフへ</strong>：超短時間（週10h以上）→短時間（週20h以上）→フルタイム（週30h以上）という段階的な就労パスウェイを企業に提案しやすくなっています。利用者の状態に合わせた就労時間の設計が、企業との採用交渉において具体的な説得材料になります。</p>
+      </div></div>
+    </div>
+
+    <div class="acc" id="a5">
+      <div class="acch" onclick="togAcc('a5')">休職中・長期欠勤中の方はカウントされるか？<i class="fas fa-chevron-down ch"></i></div>
+      <div class="accb"><div class="accbi">
+        <p><strong>6月1日時点で在籍していれば</strong>、欠勤・休職中の方も原則として算定対象となります（在籍＝雇用継続されていることが条件）。</p>
+        <p>ただし、6月1日より前から継続して長期欠勤しており出勤の見込みが立たない状況など、実態によって判断が変わる場合もあります。詳細はハローワークや社労士への確認を推奨します。</p>
+        <p><strong>就労移行との関係</strong>：就職後に体調を崩して休職した利用者も、6月1日時点で在籍していれば原則として雇用率に算定されます。定着支援の観点からも6月1日をまたぐ就業継続の意味は大きいです。</p>
+      </div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SIMULATOR ===== -->
+<section class="sec sa" id="sec-sim">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-sliders-h"></i> 計算シミュレーター</div>
+  <h2 class="fi d1">雇用率シミュレーター</h2>
+  <p class="sintro fi d2">従業員数と現状の雇用数を入力して、達成状況・過不足・概算の財政影響を確認できます。</p>
+
+  <div class="simbox fi d2">
+    <h3><i class="fas fa-calculator" style="color:var(--blue);"></i> 試算してみる</h3>
+    <div class="sminps">
+      <div class="smf">
+        <label>常用労働者数（人）</label>
+        <input type="number" id="semp" value="100" min="1" max="100000" oninput="runSim()">
+      </div>
+      <div class="smf">
+        <label>適用する法定雇用率</label>
+        <select id="srate" onchange="runSim()">
+          <option value="2.5">2.5%（現行・〜2026年6月末）</option>
+          <option value="2.7" selected>2.7%（2026年7月1日〜）</option>
+          <option value="2.8">2.8%（国・地方公共団体 現行）</option>
+          <option value="2.9">2.9%（国・地方公共団体 7月〜）</option>
+        </select>
+      </div>
+      <div class="smf">
+        <label>現在の障害者雇用数（人）</label>
+        <input type="number" id="scur" value="2" min="0" step="0.5" oninput="runSim()">
+      </div>
+    </div>
+    <div class="smres" id="smres"></div>
+    <div class="smnote" id="smnote"></div>
+  </div>
+</div>
+</section>
+
+<!-- ===== OUTCOMES ===== -->
+<section class="sec sb" id="sec-oc">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-balance-scale"></i> 達成・未達成の結果</div>
+  <h2 class="fi d1">雇用率を達成したら・しなかったら</h2>
+  <p class="sintro fi d2">法定雇用率の達成状況によって、企業は財政的な「納付」または「受給」が発生します。この設計が企業行動を促すインセンティブになっています。</p>
+
+  <div class="ocg fi d2">
+    <div class="occ och">
+      <div class="ocic"><i class="fas fa-check-double"></i></div>
+      <h3><i class="fas fa-check-circle" style="color:var(--green);margin-right:.4rem;"></i>達成した場合</h3>
+      <div class="oci">
+        <i class="fas fa-coins" style="color:var(--green);"></i>
+        <div>
+          <strong>障害者雇用調整金（従業員100人超）</strong>
+          <span>法定雇用率超過分1人につき<strong>月額29,000円</strong>を支給（超過が年間120人を超える分は月額23,000円に減額）。JEEDへ申請。</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-award" style="color:var(--green);"></i>
+        <div>
+          <strong>報奨金（従業員100人以下）</strong>
+          <span>一定数を超えて雇用した超過分1人につき<strong>月額21,000円</strong>を支給（年間420人を超える分は月額16,000円に減額）。JEEDへ申請。</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-tools" style="color:var(--green);"></i>
+        <div>
+          <strong>各種助成金</strong>
+          <span>雇い入れ助成・施設整備助成・職場定着支援助成など採用・定着の各段階で活用できる助成金が多数</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-medal" style="color:var(--green);"></i>
+        <div>
+          <strong>「もにす認定」（中小企業向け）</strong>
+          <span>障害者雇用に積極的な中小企業として認定・公表。採用力の向上や社会的評価につながる</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="occ ocf">
+      <div class="ocic"><i class="fas fa-times-circle"></i></div>
+      <h3><i class="fas fa-exclamation-triangle" style="color:var(--red);margin-right:.4rem;"></i>未達成の場合</h3>
+      <div class="oci">
+        <i class="fas fa-yen-sign" style="color:var(--red);"></i>
+        <div>
+          <strong>障害者雇用納付金（従業員100人超）</strong>
+          <span>不足1人につき月<strong>5万円</strong>を納付（JEEDへ）。年間換算で60万円/不足1人。</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-file-signature" style="color:var(--red);"></i>
+        <div>
+          <strong>雇用計画の作成・届出</strong>
+          <span>ハローワークから障害者雇入れ計画の作成を命令される場合がある</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-bullhorn" style="color:var(--red);"></i>
+        <div>
+          <strong>企業名の公表</strong>
+          <span>改善が見られない場合、厚生労働大臣名で企業名と雇用状況を公表（社会的制裁）</span>
+        </div>
+      </div>
+      <div class="oci">
+        <i class="fas fa-user-tie" style="color:var(--red);"></i>
+        <div>
+          <strong>特別指導</strong>
+          <span>公表前段階として「特別指導」が実施される。繰り返し未達成の企業は優先指導対象に</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="monc fi d3">
+    <div class="mb mbp">
+      <div class="mbl">未達成企業が毎月納付</div>
+      <div class="mbv">月5万円</div>
+      <div class="mbs">× 不足人数（年間60万円/人）</div>
+    </div>
+    <div class="mb mbg">
+      <div class="mbl">達成企業が受給（調整金・月額）</div>
+      <div class="mbv">2.9万円</div>
+      <div class="mbs">× 超過人数（100人超企業。超過年120人超分は2.3万円）</div>
+    </div>
+  </div>
+  <p style="font-size:.76rem;color:var(--txm);margin-top:.5rem;">※ 未達成企業が納付した資金はJEEDが管理し、達成企業への調整金・各種助成金の財源となります。制度の内部で資金が循環する設計です。</p>
+
+  <div class="co co-a fi" style="margin-top:1.1rem;">
+    <div class="co-ic"><i class="fas fa-exclamation-circle"></i></div>
+    <div class="co-tx">
+      <strong>2027年4月：中小企業にも拡大予定</strong>
+      <p>現在は従業員100人超の企業のみ対象の納付金・調整金制度が、2027年4月から従業員40人超のすべての事業主に拡大される予定。中小企業にとっても障害者雇用が財政に直結する問題になります。</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== TIMELINE ===== -->
+<section class="sec sa" id="sec-tl">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-calendar-check"></i> 年間スケジュール</div>
+  <h2 class="fi d1">障害者雇用の年間サイクル</h2>
+  <p class="sintro fi d2">6月1日を軸に、企業・行政・就労移行の動きが年間を通じて連動しています。</p>
+
+  <div class="tl fi">
+    <div class="tlr">
+      <div class="tldot"></div>
+      <div class="tlc">
+        <div class="tlm">1月〜3月</div>
+        <div class="tlt">年度末の採用計画見直し</div>
+        <div class="tld">前年の雇用率実績を踏まえ採用計画を更新。就労移行の年度末支援強化と重なる時期。</div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--amber);box-shadow:0 0 0 2px var(--amber);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--amber);">3月〜5月</div>
+        <div class="tlt">企業の採用活動が活発になりやすい時期</div>
+        <div class="tld">
+          6月1日の算定に間に合わせるため、未達成企業が採用を急ぐ傾向がある。就労移行への問い合わせが増えやすい時期。月別の公式統計は公表されていないため、「制度の仕組みからそういう動きが起きやすい」という理解にとどめること。
+        </div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--teal);box-shadow:0 0 0 2px var(--teal);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--teal);">4月（2026年）</div>
+        <div class="tlt">法定雇用率は引き続き2.5%・7月から2.7%に</div>
+        <div class="tld">今年の6月1日報告は現行2.5%が基準。<strong style="color:var(--amber);">しかし7月1日から2.7%が施行</strong>されるため、今年後半からは新基準に対応した採用計画が必要。新入社員配属と重なり採用を急ぐ企業も多い。</div>
+      </div>
+    </div>
+    <div class="tlr crit">
+      <div class="tldot imp"></div>
+      <div class="tlc">
+        <div class="tlm">6月1日</div>
+        <div class="tlt">【基準日】障害者雇用状況の確定</div>
+        <div class="tld">
+          この日の在籍状況が公式の記録になる。欠勤・休職中でも在籍していれば原則算定対象。<strong style="color:var(--red);">「この日に在籍しているか」が利用者にも企業にも直接的な意味を持つ。</strong><br><br>
+          <strong>6月1日入社もカウント対象。</strong>入社当日でも「算定基礎日に在職」の条件を満たすため原則カウントされる。企業が前日以前の入社を好む理由は制度上の問題ではなく、入社直前キャンセルなどの実務リスク回避のため。
+        </div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--purple);box-shadow:0 0 0 2px var(--purple);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--purple);">6月中旬</div>
+        <div class="tlt">報告書の提出期限</div>
+        <div class="tld">多くの企業が6月16日前後を目安に提出。電子申請が増加中。</div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--amber);box-shadow:0 0 0 2px var(--amber);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--amber);">7〜10月</div>
+        <div class="tlt">ハローワークによる指導</div>
+        <div class="tld">未達成企業へのヒアリング・指導・計画策定支援が行われる。就労移行への連携依頼も増える時期。</div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--navy);box-shadow:0 0 0 2px var(--navy);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--navy);">12月</div>
+        <div class="tlt">厚労省が全国集計を公表</div>
+        <div class="tld">民間企業・公的機関別に雇用状況が発表。就労移行事業所の実績もこの文脈の中に位置づけられる。</div>
+      </div>
+    </div>
+    <div class="tlr">
+      <div class="tldot" style="background:var(--green);box-shadow:0 0 0 2px var(--green);"></div>
+      <div class="tlc">
+        <div class="tlm" style="color:var(--green);">翌年1〜3月</div>
+        <div class="tlt">納付金・調整金の申告・申請</div>
+        <div class="tld">JEEDへの納付金申告または調整金・助成金の申請が行われる。前年度の雇用実績が企業の財政に直接影響する。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== FOR STAFF ===== -->
+<section class="sec sb" id="sec-st">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-hands-helping"></i> 就労移行スタッフへ</div>
+  <h2 class="fi d1">就労移行支援スタッフとして<br>知っておくべきこと</h2>
+  <p class="sintro fi d2">この制度を理解することで、利用者への支援の深さと、企業との連携の質が変わります。</p>
+
+  <div class="stc fi">
+    <h3><i class="fas fa-calendar-day" style="margin-right:.4rem;"></i>「6月1日」という日付の重みを理解する</h3>
+    <p>企業は6月1日時点の在籍者数で雇用率を算定します。この日に向けて採用を急ぐ企業が多く、5月前後は採用活動が活発になります。利用者の就職タイミングを検討する際の参考情報になります。</p>
+    <div class="sttip">
+      <strong>実務のポイント</strong>
+      利用者の準備状況・本人の意向を最優先にした上で、「5月中の入社は当年度の6月1日算定に含まれる」という事実を企業への採用提案時に活用できる場合があります。ただし、タイミング優先の性急な就職は禁物です。
+    </div>
+  </div>
+
+  <div class="stc fi d1">
+    <h3><i class="fas fa-clock" style="margin-right:.4rem;"></i>週の労働時間とカウントを意識した就労設計</h3>
+    <p>就職先の雇用形態を考える際、週の労働時間がカウント数に直結します。精神・発達障害者は週10時間以上から段階的に増やせる制度的根拠があり、この説明は企業との交渉において説得力を持ちます。</p>
+    <div class="sttip">
+      <strong>段階的就労のパスウェイ（精神・発達障害者）</strong>
+      週10〜20h（0.5カウント）→ 週20〜30h（<strong>1カウント・恒久化</strong>）→ 週30h以上（1カウント）。段階を上げるごとに企業の雇用率への貢献が増すことを伝えることで、企業が柔軟な雇用を受け入れやすくなります。
+    </div>
+  </div>
+
+  <div class="stc fi d2">
+    <h3><i class="fas fa-search" style="margin-right:.4rem;"></i>企業が「何を求めているか」を制度から読む</h3>
+    <p>未達成企業は雇用率達成というプレッシャーを抱えており、就労移行との連携を求めていることが多いです。一方、達成済みの企業は「定着の質」と「職場環境の整備」を重視する傾向があります。このちがいを意識して企業開拓の方針を変えると効果的です。</p>
+    <div class="sttip">
+      <strong>企業開拓のヒント</strong>
+      「御社の現在の雇用率はどれくらいですか？あと何人必要ですか？」という視点で対話することで、採用支援の提案が的確かつ信頼されやすくなります。ハローワーク経由で雇用状況の情報を得ることも有効です。
+    </div>
+  </div>
+
+  <div class="stc fi d1">
+    <h3><i class="fas fa-user-plus" style="margin-right:.4rem;"></i>「6月1日入社」はカウントされるか？</h3>
+    <p>入社日が6月1日当日でも、<strong style="color:#93c5fd;">算定基礎日に在職していることが条件</strong>のため、原則カウント対象になります。6月1日が入社日であれば「その日に在職している」とみなされます。</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.75rem;">
+      <div style="background:rgba(16,185,129,.15);border-radius:var(--rads);padding:.7rem .85rem;border-left:3px solid #34d399;">
+        <div style="font-size:.74rem;font-weight:900;color:#34d399;margin-bottom:.2rem;">カウントされる</div>
+        <div style="font-size:.78rem;color:#d1fae5;line-height:1.55;">6月1日入社・週20h以上・1年以上の雇用見込み → 算定対象</div>
+      </div>
+      <div style="background:rgba(239,68,68,.12);border-radius:var(--rads);padding:.7rem .85rem;border-left:3px solid #f87171;">
+        <div style="font-size:.74rem;font-weight:900;color:#f87171;margin-bottom:.2rem;">されない例外</div>
+        <div style="font-size:.78rem;color:#fecaca;line-height:1.55;">週20h未満・1年未満の有期雇用見込みの場合は「常用労働者」の定義外</div>
+      </div>
+    </div>
+    <div class="sttip">
+      <strong>企業が「5月末まで」を求めることが多い理由</strong>
+      制度上の問題ではなく実務リスクの問題。入社直前のキャンセルや体調変化があっても、5月入社なら6月1日時点での在籍が確実になる。6月1日当日入社でもカウントされるが、リスクヘッジとして前倒しを好む企業が多い。
+    </div>
+  </div>
+
+  <div class="stc fi d2">
+    <h3><i class="fas fa-chart-line" style="margin-right:.4rem;"></i>3〜5月は障害者求人が動きやすい時期</h3>
+    <p>6月1日の算定に向けて未達成企業が採用を急ぐため、3〜5月は企業の採用活動が活発になりやすい時期です。ただし障害者求人はもともとの絶対数が少なく、一般求人ほど季節変動が明確なわけではありません。「制度の仕組みからそういう動きが起きやすい」という傾向として理解しておくのが正確です。</p>
+    <div class="sttip">
+      <strong>注意：月別の公式統計は未公開</strong>
+      月別の就職件数を示す公式統計データは公表されていないため、スタッフが利用者や企業に伝える際は「傾向がある」という表現にとどめましょう。
+    </div>
+  </div>
+
+  <div class="stc fi d3">
+    <h3><i class="fas fa-building" style="margin-right:.4rem;"></i>特例子会社の特性を把握する</h3>
+    <p>大手企業の特例子会社（障害者を集中雇用する子会社）への就職支援においては、その会社が親会社グループ全体の雇用率に算定されるという位置づけを理解した上で支援に入ることが重要です。</p>
+    <div class="sttip">
+      <strong>特例子会社を選ぶ際の視点</strong>
+      障害者雇用に特化した環境で支援体制が整っていることが多い一方、業種・職種の選択肢が限られる場合もあります。利用者のキャリア志向・将来のビジョンと照合して就職先として検討を。
+    </div>
+  </div>
+
+  <!-- Impact summary -->
+  <div class="card fi" style="margin-top:1.25rem;">
+    <p style="font-size:.9rem;font-weight:700;color:var(--tx);margin-bottom:1rem;">
+      <i class="fas fa-chart-line" style="color:var(--blue);margin-right:.4rem;"></i>就労移行の支援と制度のつながり
+    </p>
+    <div class="g3">
+      <div style="background:var(--greenl);border-radius:var(--rads);padding:.9rem;text-align:center;">
+        <i class="fas fa-handshake" style="color:var(--green);font-size:1.4rem;display:block;margin-bottom:.4rem;"></i>
+        <div style="font-size:.77rem;font-weight:700;color:#065f46;">就職支援</div>
+        <div style="font-size:.72rem;color:var(--txm);margin-top:.2rem;">企業の雇用率算定に直接貢献</div>
+      </div>
+      <div style="background:var(--bluep);border-radius:var(--rads);padding:.9rem;text-align:center;">
+        <i class="fas fa-calendar-check" style="color:var(--blue);font-size:1.4rem;display:block;margin-bottom:.4rem;"></i>
+        <div style="font-size:.77rem;font-weight:700;color:#1d4ed8;">定着支援</div>
+        <div style="font-size:.72rem;color:var(--txm);margin-top:.2rem;">6月1日時点の在籍継続を支える</div>
+      </div>
+      <div style="background:var(--purpl);border-radius:var(--rads);padding:.9rem;text-align:center;">
+        <i class="fas fa-comments" style="color:var(--purple);font-size:1.4rem;display:block;margin-bottom:.4rem;"></i>
+        <div style="font-size:.77rem;font-weight:700;color:#5b21b6;">企業連携</div>
+        <div style="font-size:.72rem;color:var(--txm);margin-top:.2rem;">雇用環境改善の提案・協働</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SYSTEM MAP ===== -->
+<section class="sec sa" id="sec-sys">
+<div class="w">
+  <div class="slabel fi"><i class="fas fa-project-diagram"></i> 周辺制度</div>
+  <h2 class="fi d1">61報告を取り巻く制度の全体像</h2>
+  <p class="sintro fi d2">61報告は単独で機能しているわけではなく、多くの関連制度と連動しています。</p>
+
+  <div class="fi d1" style="background:#fff;border-radius:var(--radl);padding:1.75rem;box-shadow:var(--sh);margin-bottom:1.25rem;">
+    <div style="text-align:center;margin-bottom:1.5rem;">
+      <div style="display:inline-block;background:var(--navy);color:#fff;padding:.6rem 1.4rem;border-radius:var(--rad);font-weight:900;font-size:.9rem;">障害者の雇用の促進等に関する法律（障害者雇用促進法）</div>
+      <div style="font-size:.75rem;color:var(--txm);margin-top:.4rem;">すべての制度の根拠法</div>
+    </div>
+    <div class="sygrid">
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#dbeafe;color:var(--blue);"><i class="fas fa-percent"></i></div>
+          <div class="syt">法定雇用率制度</div>
+        </div>
+        <div class="syd">企業に障害者雇用を義務付け。61報告で達成状況を確認する制度の中核。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#fee2e2;color:var(--red);"><i class="fas fa-yen-sign"></i></div>
+          <div class="syt">障害者雇用納付金制度</div>
+        </div>
+        <div class="syd">未達成企業から徴収し、達成企業へ調整金・助成金として再配分。JEEDが管理。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#d1fae5;color:var(--green);"><i class="fas fa-building"></i></div>
+          <div class="syt">特例子会社制度</div>
+        </div>
+        <div class="syd">障害者を集中雇用する子会社を設立し、親会社グループ全体の雇用率に通算できる。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#fef3c7;color:var(--amber);"><i class="fas fa-hands-helping"></i></div>
+          <div class="syt">就労移行支援</div>
+        </div>
+        <div class="syd">障害者が一般就労できるよう訓練・支援を行う。障害者雇用の「供給側」として制度と連動。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#ede9fe;color:var(--purple);"><i class="fas fa-user-check"></i></div>
+          <div class="syt">就労定着支援</div>
+        </div>
+        <div class="syd">就職後の定着を支援する制度。6月1日時点の在籍継続に直接貢献する。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#e0f2fe;color:#0369a1;"><i class="fas fa-briefcase"></i></div>
+          <div class="syt">ハローワーク専門援助</div>
+        </div>
+        <div class="syd">障害者の就職支援・企業への指導を専門的に行う部門。就労移行との連携も多い。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#f1f5f9;color:var(--s600);"><i class="fas fa-medal"></i></div>
+          <div class="syt">もにす認定制度</div>
+        </div>
+        <div class="syd">障害者雇用に積極的な中小企業を認定・公表。採用力向上や社会的評価につながる。</div>
+      </div>
+      <div class="syn">
+        <div class="syh">
+          <div class="syic" style="background:#fef2f2;color:var(--red);"><i class="fas fa-university"></i></div>
+          <div class="syt">JEED（雇用支援機構）</div>
+        </div>
+        <div class="syd">納付金管理・助成金支給・障害者雇用相談・職場改善支援などを担う独立行政法人。</div>
+      </div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- ===== SOURCES ===== -->
+<section class="sec" style="background:var(--navy);padding:4rem 0;" id="sec-src">
+<div class="w">
+  <div class="slabel" style="color:#60a5fa;"><i class="fas fa-link"></i> 公式情報源</div>
+  <h2 style="color:#fff;margin-bottom:.5rem;">情報源・参考リンク</h2>
+  <p style="color:#94a3b8;font-size:.855rem;margin-bottom:1.5rem;line-height:1.7;">制度は頻繁に改正されます。この図解は公表時点の情報をもとに作成していますが、必ず以下の一次情報で最新内容をご確認ください。</p>
+
+  <div class="srci">
+    <div class="srcic"><i class="fas fa-landmark"></i></div>
+    <div>
+      <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/" target="_blank" rel="noopener">厚生労働省：障害者雇用促進制度の概要</a>
+      <p>法定雇用率・61報告・納付金制度の根拠・最新情報が掲載されている公式ページ</p>
+    </div>
+  </div>
+  <div class="srci">
+    <div class="srcic"><i class="fas fa-building"></i></div>
+    <div>
+      <a href="https://www.jeed.go.jp/disability/employer/index.html" target="_blank" rel="noopener">JEED（高齢・障害・求職者雇用支援機構）：事業主の方へ</a>
+      <p>納付金・調整金・各種助成金の詳細・申請方法が掲載</p>
+    </div>
+  </div>
+  <div class="srci">
+    <div class="srcic"><i class="fas fa-chart-bar"></i></div>
+    <div>
+      <a href="https://www.mhlw.go.jp/stf/newpage_45044.html" target="_blank" rel="noopener">厚生労働省：令和6年 障害者雇用状況の集計結果</a>
+      <p>毎年12月頃公表される全国の障害者雇用状況の公式集計データ（最新年度）</p>
+    </div>
+  </div>
+  <div class="srci">
+    <div class="srcic"><i class="fas fa-gavel"></i></div>
+    <div>
+      <a href="https://elaws.e-gov.go.jp/search/elawsSearch/elaws_search/lsg0500/" target="_blank" rel="noopener">e-Gov 法令検索：障害者の雇用の促進等に関する法律</a>
+      <p>障害者雇用促進法の条文（e-Gov 法令検索）</p>
+    </div>
+  </div>
+  <div class="srci">
+    <div class="srcic"><i class="fas fa-file-alt"></i></div>
+    <div>
+      <a href="https://www.mhlw.go.jp/stf/seisakunitsuite/bunya/koyou_roudou/koyou/shougaishakoyou/06.html" target="_blank" rel="noopener">厚生労働省：障害者雇用納付金制度の概要</a>
+      <p>納付金・調整金・助成金の制度設計を詳しく解説した公式ページ</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<footer>岡村雄一郎</footer>
+
+<script>
+// Scroll helper
+function navScroll(id){
+  const el=document.getElementById(id);
+  if(el) el.scrollIntoView({behavior:'smooth',block:'start'});
+}
+
+// Progress bar
+window.addEventListener('scroll',()=>{
+  const t=document.documentElement.scrollHeight-window.innerHeight;
+  document.getElementById('prog').style.width=(window.scrollY/t*100)+'%';
+});
+
+// Fade in
+const io=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}});
+},{threshold:0.1,rootMargin:'0px 0px -35px 0px'});
+document.querySelectorAll('.fi').forEach(el=>io.observe(el));
+
+// Rate bars (animate on scroll)
+const bario=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      setTimeout(()=>{
+        document.getElementById('b1').style.width='89%';
+        document.getElementById('b2').style.width='100%';
+        document.getElementById('b3').style.width='96%';
+      },200);
+      bario.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+const rbel=document.querySelector('.rbwrap');
+if(rbel) bario.observe(rbel);
+
+// Dots
+const dg=document.getElementById('dotsgrid');
+if(dg){for(let i=0;i<100;i++){const d=document.createElement('div');d.className='dp'+(i<3?' on':'');dg.appendChild(d);}}
+
+// Accordion
+function togAcc(id){
+  const el=document.getElementById(id);
+  const was=el.classList.contains('open');
+  document.querySelectorAll('.acc.open').forEach(a=>a.classList.remove('open'));
+  if(!was) el.classList.add('open');
+}
+
+// Nav active
+const secs=document.querySelectorAll('section[id],div.hero+div+section[id]');
+const navLinks=document.querySelectorAll('.nav-link');
+window.addEventListener('scroll',()=>{
+  let cur='';
+  document.querySelectorAll('section[id]').forEach(s=>{
+    if(window.scrollY>=s.offsetTop-120) cur=s.id;
+  });
+  navLinks.forEach(a=>{
+    a.classList.toggle('act',a.getAttribute('href')==='#'+cur);
+  });
+},{passive:true});
+
+// Simulator
+function runSim(){
+  const emp=parseFloat(document.getElementById('semp').value)||0;
+  const rate=parseFloat(document.getElementById('srate').value)/100;
+  const cur=parseFloat(document.getElementById('scur').value)||0;
+  const threshold=1/rate;
+  const reqRaw=emp*rate;
+  const diff=cur-reqRaw;
+  const achieved=cur>=reqRaw;
+  const large=emp>100;
+  const pen=50000; // 月5万
+  let html='';
+  let note='';
+
+  html+=`<div class="smc"><div class="sml">法定雇用率</div><div class="smv">${(rate*100).toFixed(1)}<span class="smu">%</span></div></div>`;
+  html+=`<div class="smc"><div class="sml">必要な雇用数（目安）</div><div class="smv">${reqRaw.toFixed(1)}<span class="smu">人以上</span></div></div>`;
+
+  if(emp<threshold){
+    html+=`<div class="smc"><div class="sml">報告義務</div><div class="smv" style="font-size:1rem;color:var(--s400);">対象外</div><div class="smu">従業員が基準未満</div></div>`;
+    note=`従業員数が${Math.floor(threshold)}人未満のため、報告義務はありません。`;
+  } else if(achieved){
+    const exc=diff;
+    html+=`<div class="smc suc"><div class="sml">達成状況</div><div class="smv">達成</div><div class="smu">超過 ${exc.toFixed(1)}人分</div></div>`;
+    if(large){
+      html+=`<div class="smc suc"><div class="sml">調整金（参考）</div><div class="smv">受給対象</div><div class="smu">JEED公表額を確認</div></div>`;
+    }
+    note=`<i class="fas fa-check-circle" style="color:var(--green);margin-right:4px;"></i>法定雇用率を達成しています。超過${exc.toFixed(1)}人分は調整金（従業員100人超の場合）の対象です。${!large?'<br><i class="fas fa-info-circle" style="color:var(--s400);margin-right:3px;"></i>従業員100人以下のため調整金の代わりに報奨金の対象になる場合があります。':''}`;
+  } else {
+    const short=Math.abs(diff);
+    const monthlyPen=short*pen;
+    html+=`<div class="smc dan"><div class="sml">達成状況</div><div class="smv">未達成</div><div class="smu">不足 ${short.toFixed(1)}人分</div></div>`;
+    if(large){
+      html+=`<div class="smc war"><div class="sml">月額納付金（概算）</div><div class="smv">${Math.round(monthlyPen/10000)}<span class="smu">万円/月</span></div></div>`;
+    }
+    note=`<i class="fas fa-exclamation-triangle" style="color:var(--amber);margin-right:4px;"></i>あと<strong>${short.toFixed(1)}人分</strong>の雇用が必要です。`
+      +(large?`月額約<strong>${Math.round(monthlyPen/10000)}万円</strong>の納付金が概算で発生します。`:'従業員100人以下のため現在は納付金対象外です（2027年4月から対象拡大予定）。')
+      +`<br><span style="font-size:.74rem;color:var(--s400);">※ 納付金は年度単位の算定で除外率等の調整があるため、あくまで概算です。正確な計算はJEEDまたは社労士にご確認ください。</span>`;
+  }
+  document.getElementById('smres').innerHTML=html;
+  document.getElementById('smnote').innerHTML=note;
+}
+runSim();
+</script>
+</body>
+</html>
